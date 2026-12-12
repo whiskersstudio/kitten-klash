@@ -189,7 +189,7 @@ async function unlock(pass) {
   }
   busy = false;
 }
-const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+const frame = () => new Promise((r) => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 120); });   // (the timeout: a background tab never paints)
 async function launch(src) {
   const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
   const mod = await import(url);
