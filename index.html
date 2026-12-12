@@ -6,36 +6,73 @@
 <title>Kitten Klash</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
-  :root { --ink: #34264e; --cream: #fff8ee; --pink: #ff9fb7; --sun: #ffb703; }
+  :root { --ink: #34264e; --cream: #fff8ee; --pink: #ff6fae; --sun: #ffc23a; --glass: rgba(255,255,255,.14); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(160deg, #a6e1ff, #ffd6e7 60%, #ffe9b8); font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif; color: var(--ink); }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, #1b1046 0%, #4a2a8a 38%, #c9508f 70%, #ffb36b 100%); }
+  /* ---- the animated sky behind the gate and the menu ---- */
+  #sky { position: fixed; inset: 0; overflow: hidden; z-index: 5; pointer-events: none; background: linear-gradient(180deg, #1b1046 0%, #4a2a8a 38%, #c9508f 70%, #ffb36b 100%); }
+  #sky .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+  #sky .paw { position: absolute; bottom: -60px; font-size: 26px; opacity: 0; animation: floatUp linear infinite; filter: drop-shadow(0 0 6px rgba(255,180,230,.8)); }
+  #sky .moon { position: absolute; right: 9%; top: 9%; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe6, #ffe08a 60%, #f3b94a);
+    box-shadow: 0 0 60px 20px rgba(255,220,140,.45), 0 0 140px 60px rgba(255,150,200,.25); animation: bob 6s ease-in-out infinite; }
+  #sky svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 34vh; }
+  @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.3); } }
+  @keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .85; } 90% { opacity: .6; } 100% { transform: translateY(-115vh) rotate(40deg); opacity: 0; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
   #gate, #menu { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 10; }
-  .card { background: var(--cream); border-radius: 36px; padding: 32px 36px 28px; box-shadow: 0 18px 0 rgba(52,38,78,.12), 0 30px 60px rgba(52,38,78,.18); text-align: center; width: min(92vw, 430px); }
-  h1 { margin: 0 0 4px; font-size: 40px; letter-spacing: .5px; }
-  h1 span { color: var(--sun); }
-  p.sub { margin: 0 0 18px; opacity: .75; }
-  .dots { display: flex; gap: 14px; justify-content: center; margin: 6px 0 20px; }
-  .dot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ink); }
-  .dot.on { background: var(--ink); }
+  .card { position: relative; background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 2px solid rgba(255,255,255,.35); border-radius: 34px; padding: 30px 34px 26px; text-align: center; width: min(92vw, 440px); color: #fff;
+    box-shadow: 0 30px 70px rgba(20,8,50,.55), inset 0 1px 0 rgba(255,255,255,.5); animation: popIn .6s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes popIn { from { transform: scale(.7) translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  /* ---- the logo: chunky gradient letters with a shine that sweeps across ---- */
+  .logo { position: relative; display: inline-block; margin: 2px 0 6px; animation: wobble 4s ease-in-out infinite; }
+  .logo .ears { position: absolute; left: 50%; top: -22px; width: 120px; margin-left: -60px; display: flex; justify-content: space-between; }
+  .logo .ears i { width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-bottom: 30px solid #ffc23a; filter: drop-shadow(0 3px 0 #b8501d); }
+  .logo .ears i:first-child { transform: rotate(-18deg); } .logo .ears i:last-child { transform: rotate(18deg); }
+  h1 { margin: 0; font-size: 52px; line-height: .95; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+    background: linear-gradient(180deg, #fff6a8 0%, #ffc23a 45%, #ff6f3c 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 2px #5a1f5e; filter: drop-shadow(0 5px 0 #5a1f5e) drop-shadow(0 0 22px rgba(255,170,80,.6)); }
+  h1 span { display: block; font-size: 64px; background: linear-gradient(180deg, #ffd1f0 0%, #ff6fae 50%, #b4237a 100%); -webkit-background-clip: text; background-clip: text; }
+  .logo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.75) 50%, transparent 60%); background-size: 250% 100%;
+    -webkit-mask: linear-gradient(#000, #000); mix-blend-mode: overlay; animation: shine 3.2s ease-in-out infinite; pointer-events: none; }
+  @keyframes shine { 0% { background-position: 120% 0; } 60%, 100% { background-position: -120% 0; } }
+  @keyframes wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) scale(1.03); } }
+  p.sub { margin: 4px 0 16px; opacity: .9; font-weight: bold; letter-spacing: .5px; text-shadow: 0 2px 6px rgba(40,10,60,.6); }
+  .dots { display: flex; gap: 14px; justify-content: center; margin: 6px 0 18px; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; transition: all .15s; }
+  .dot.on { background: var(--sun); border-color: var(--sun); box-shadow: 0 0 14px var(--sun); transform: scale(1.15); }
   .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .pad button, .big { font: inherit; font-size: 30px; font-weight: bold; border: 0; border-radius: 22px; padding: 16px 0; background: #fff; color: var(--ink); box-shadow: 0 6px 0 #e3d6f3; cursor: pointer; }
-  .pad button:active, .big:active { transform: translateY(4px); box-shadow: 0 2px 0 #e3d6f3; }
-  .pad .ok { background: var(--pink); box-shadow: 0 6px 0 #e27d98; color: #fff; }
-  .big { display: block; width: 100%; margin-top: 14px; font-size: 26px; padding: 18px 0; background: var(--sun); color: #fff; box-shadow: 0 6px 0 #d99500; }
-  .big.alt { background: #8fd16a; box-shadow: 0 6px 0 #67a947; }
-  .msg { min-height: 24px; margin-top: 14px; font-weight: bold; }
+  .pad button, .big { font: inherit; font-size: 30px; font-weight: bold; border: 0; border-radius: 22px; padding: 14px 0; background: rgba(255,255,255,.92); color: var(--ink); box-shadow: 0 6px 0 #b9a3df; cursor: pointer; transition: transform .08s; }
+  .pad button:hover, .big:hover { transform: translateY(-2px); }
+  .pad button:active, .big:active { transform: translateY(4px); box-shadow: 0 2px 0 #b9a3df; }
+  .pad .ok { background: var(--pink); box-shadow: 0 6px 0 #b4237a; color: #fff; }
+  .big { display: block; width: 100%; margin-top: 14px; font-size: 26px; padding: 18px 0; background: linear-gradient(180deg, #ffd45a, #ff9f1c); color: #fff; box-shadow: 0 6px 0 #c9670a, 0 0 24px rgba(255,190,60,.5); text-shadow: 0 2px 0 rgba(120,50,0,.4); }
+  .big.alt { background: linear-gradient(180deg, #9cf27a, #4fbf3a); box-shadow: 0 6px 0 #2f8a22, 0 0 24px rgba(120,240,100,.45); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.12); } }
+  .msg { min-height: 24px; margin-top: 14px; font-weight: bold; text-shadow: 0 2px 6px rgba(40,10,60,.6); }
   .shake { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
-  label.rem { display: block; margin-top: 12px; font-size: 15px; opacity: .8; }
+  label.rem { display: block; margin-top: 12px; font-size: 15px; opacity: .85; }
   .kitty { font-size: 54px; line-height: 1; }
+  /* ---- the loading bar: a kitten runs along it ---- */
+  #load { margin-top: 6px; }
+  #load .bar { position: relative; height: 22px; border-radius: 12px; background: rgba(20,8,50,.45); border: 2px solid rgba(255,255,255,.4); overflow: visible; margin: 34px 4px 10px; }
+  #load .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 10px; transition: width .3s;
+    background: repeating-linear-gradient(-45deg, #ff6fae 0 12px, #ffc23a 12px 24px); background-size: 34px 34px; animation: stripes .6s linear infinite; box-shadow: 0 0 16px rgba(255,140,200,.8); }
+  @keyframes stripes { to { background-position: 34px 0; } }
+  #load .runner { position: absolute; top: -34px; left: 0%; font-size: 30px; transform: translateX(-50%) scaleX(-1); transition: left .3s; animation: hop .35s ease-in-out infinite alternate; }
+  @keyframes hop { to { margin-top: -6px; } }
+  #load .pct { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 3px 0 #5a1f5e; }
+  #load .tip { min-height: 22px; font-size: 15px; opacity: .9; margin-top: 4px; }
   .hud { position: fixed; left: 14px; top: 14px; background: rgba(40,30,60,.72); color: #fff; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; pointer-events: none; max-width: 520px; }
   .hud .keys { margin-top: 6px; font-size: 12.5px; opacity: .8; }
   .hud .mission { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(120,80,10,.55); color: #ffe9a8; font-size: 13.5px; }
   .toasts { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); text-align: center; font-weight: bold; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,.6); pointer-events: none; }
   .hidden { display: none !important; }
   .note { font-size: 13px; opacity: .7; margin-top: 12px; }
-  .mp { background: #f3e8ff; border-radius: 22px; padding: 12px; margin-bottom: 4px; }
-  .mp input { font: inherit; font-size: 18px; border: 3px solid #e3d6f3; border-radius: 14px; padding: 8px 10px; width: 100%; text-align: center; color: var(--ink); }
+  .mp { background: rgba(20,8,50,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 22px; padding: 12px; margin-bottom: 4px; }
+  .mp input { font: inherit; font-size: 18px; border: 3px solid #e3d6f3; background: #fff; border-radius: 14px; padding: 8px 10px; width: 100%; text-align: center; color: var(--ink); }
   .mprow { display: flex; gap: 8px; margin-top: 8px; }
   .mprow input { width: 92px; flex: none; text-transform: uppercase; letter-spacing: 3px; font-weight: bold; }
   .small { font: inherit; font-size: 17px; font-weight: bold; border: 0; border-radius: 14px; padding: 8px 12px; background: #8fb8ff; color: #fff; box-shadow: 0 4px 0 #6a90d9; cursor: pointer; flex: 1; }
@@ -46,22 +83,36 @@
 </style>
 </head>
 <body>
+<div id="sky">
+  <div class="moon"></div>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path d="M0 170 Q150 90 300 150 T600 130 T900 150 T1200 110 V300 H0Z" fill="#3a1d6e" opacity=".75"/>
+    <path d="M0 220 Q200 150 400 205 T800 190 T1200 200 V300 H0Z" fill="#2a1250"/>
+    <g fill="#1a0a36"><path d="M140 205 l28 -70 l28 70z"/><path d="M180 210 l22 -55 l22 55z"/><path d="M960 200 l30 -80 l30 80z"/><path d="M1010 205 l22 -55 l22 55z"/>
+      <path d="M560 196 h40 v-60 h-8 v-14 h8 v-10 h-14 l21 -24 l21 24 h-14 v10 h8 v14 h-8 v60 h40 v8 h-94z"/></g>
+  </svg>
+</div>
 <div id="gate">
   <div class="card" id="gateCard">
-    <div class="kitty">🐾</div>
-    <h1>Kitten <span>Klash</span></h1>
-    <p class="sub">Enter the passcode to play</p>
-    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-    <div class="pad" id="pad"></div>
-    <label class="rem"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    <div class="logo"><div class="ears"><i></i><i></i></div><h1>Kitten <span>Klash</span></h1></div>
+    <div id="lock">
+      <p class="sub">Enter the passcode to play</p>
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="pad" id="pad"></div>
+      <label class="rem"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    </div>
+    <div id="load" class="hidden">
+      <div class="bar"><div class="fill" id="lfill"></div><div class="runner" id="lrun">🐈</div></div>
+      <div class="pct" id="lpct">0%</div>
+      <div class="tip" id="ltip"></div>
+    </div>
     <div class="msg" id="msg"></div>
   </div>
 </div>
 <div id="menu" class="hidden">
   <div class="card">
-    <div class="kitty">🐱</div>
-    <h1>Kitten <span>Klash</span></h1>
-    <p class="sub">A cozy kitten adventure</p>
+    <div class="logo"><div class="ears"><i></i><i></i></div><h1>Kitten <span>Klash</span></h1></div>
+    <p class="sub">Claws out. Tails up. Let's go!</p>
     <div class="mp">
       <input id="pname" maxlength="14" placeholder="Your kitten's name" autocomplete="off">
       <div class="mprow">
@@ -81,6 +132,18 @@
 const ITER = 600000;
 const pad = document.getElementById('pad'), dots = [...document.querySelectorAll('.dot')], msg = document.getElementById('msg');
 let code = '';
+// ---- the animated sky: twinkling stars and paw prints drifting up
+{ const sky = document.getElementById('sky');
+  for (let i = 0; i < 70; i++) { const s = document.createElement('div'); s.className = 'star'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 62 + '%'; s.style.animationDelay = (Math.random() * 3) + 's'; s.style.animationDuration = (2 + Math.random() * 3) + 's'; sky.appendChild(s); }
+  for (let i = 0; i < 14; i++) { const p = document.createElement('div'); p.className = 'paw'; p.textContent = ['🐾', '🐾', '💖', '⭐', '🐟'][i % 5]; p.style.left = Math.random() * 100 + '%'; p.style.fontSize = (16 + Math.random() * 22) + 'px'; p.style.animationDuration = (9 + Math.random() * 10) + 's'; p.style.animationDelay = (-Math.random() * 18) + 's'; sky.appendChild(p); } }
+// ---- the loading bar
+const LTIPS = ['Sharpening claws…', 'Herding butterflies…', 'Waking up the bosses…', 'Polishing blue gems…', 'Fluffing the clouds…', 'Hiding the treasure chests…', 'Teaching the frogs to croak…', 'Lighting the volcano…', 'Untangling the yarn…'];
+let ltipT = null;
+function loadUI(on) {
+  document.getElementById('lock').classList.toggle('hidden', on); document.getElementById('load').classList.toggle('hidden', !on);
+  clearInterval(ltipT); if (on) { let i = Math.floor(Math.random() * LTIPS.length); const t = () => { document.getElementById('ltip').textContent = LTIPS[i++ % LTIPS.length]; }; t(); ltipT = setInterval(t, 1400); }
+}
+function setLoad(p) { p = Math.max(0, Math.min(100, p)); document.getElementById('lfill').style.width = p + '%'; document.getElementById('lrun').style.left = p + '%'; document.getElementById('lpct').textContent = Math.round(p) + '%'; }
 const keys = ['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
 for (const k of keys) {
   const b = document.createElement('button'); b.textContent = k; if (k === 'OK') b.className = 'ok';
@@ -94,8 +157,18 @@ function press(k) {
   else if (code.length < 4) { code += k; if (code.length === 4) setTimeout(() => unlock(code), 120); }
   show();
 }
+let binCache = null;
+async function fetchBin() {   // downloads the game, moving the bar from 0 to 60%
+  if (binCache) return binCache;
+  const res = await fetch('game.bin', { cache: 'no-store' }), total = +res.headers.get('content-length') || 0;
+  if (!res.body || !total) { binCache = new Uint8Array(await res.arrayBuffer()); setLoad(60); return binCache; }
+  const rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; setLoad(got / total * 60); }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+  return (binCache = buf);
+}
 async function decrypt(pass) {
-  const buf = new Uint8Array(await (await fetch('game.bin', { cache: 'no-store' })).arrayBuffer());
+  const buf = await fetchBin(); setLoad(62); document.getElementById('ltip').textContent = 'Unlocking the kitten kingdom…';
   const salt = buf.slice(0, 16), iv = buf.slice(16, 28), data = buf.slice(28);
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
@@ -103,30 +176,34 @@ async function decrypt(pass) {
 }
 let busy = false;
 async function unlock(pass) {
-  if (busy) return; busy = true; msg.textContent = 'Checking…';
+  if (busy) return; busy = true; msg.textContent = ''; loadUI(true); setLoad(0);
   try {
-    const src = await decrypt(pass);
+    const src = await decrypt(pass); setLoad(80);
     if (document.getElementById('remember').checked) localStorage.setItem('ww-pass', pass); else localStorage.removeItem('ww-pass');
     await launch(src);
   } catch (e) {
     if (!window.isSecureContext) msg.textContent = 'Please open this page over https://';
     else if (e && e.name === 'OperationError') { msg.textContent = 'Wrong passcode, try again!'; document.getElementById('gateCard').classList.add('shake'); setTimeout(() => document.getElementById('gateCard').classList.remove('shake'), 450); localStorage.removeItem('ww-pass'); }
     else { msg.textContent = 'Could not load the game: ' + (e && e.message); console.error(e); }
-    code = ''; show();
+    code = ''; show(); loadUI(false);
   }
   busy = false;
 }
+const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 async function launch(src) {
-  msg.textContent = 'Loading…';
   const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
   const mod = await import(url);
-  document.getElementById('gate').classList.add('hidden');
-  const menu = document.getElementById('menu'); menu.classList.remove('hidden');
-  await mod.start({
+  setLoad(92); clearInterval(ltipT); document.getElementById('ltip').textContent = 'Building the world…'; await frame();   // let the bar paint before the big build
+  const menu = document.getElementById('menu'), sky = document.getElementById('sky');
+  const p = mod.start({
     host: document.getElementById('game'), vrButton: document.getElementById('vr'), desktopButton: document.getElementById('desk'),
-    onStatus: (s) => menu.classList.toggle('hidden', s !== 'menu'),
+    onStatus: (s) => { menu.classList.toggle('hidden', s !== 'menu'); sky.classList.toggle('hidden', s !== 'menu'); },
     mp: { name: document.getElementById('pname'), host: document.getElementById('hostBtn'), join: document.getElementById('joinBtn'), code: document.getElementById('roomIn'), msg: document.getElementById('roomMsg') },
   });
+  setLoad(100); await new Promise((r) => setTimeout(r, 250));
+  document.getElementById('gate').classList.add('hidden'); loadUI(false);
+  if (menu.classList.contains('hidden') && !sky.classList.contains('hidden')) menu.classList.remove('hidden');
+  await p;
 }
 const saved = localStorage.getItem('ww-pass');
 if (saved && saved.length === 4) { code = saved; show(); unlock(saved); }
