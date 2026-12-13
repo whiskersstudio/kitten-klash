@@ -115,7 +115,7 @@
 </div>
 <div id="game"></div>
 <script type="module">
-const ITER = 600000;
+const ITER = 600000, OPEN = "open";
 const pad = document.getElementById('pad'), dots = [...document.querySelectorAll('.dot')], msg = document.getElementById('msg');
 let code = '';
 // ---- the animated sky: twinkling stars and paw prints drifting up
@@ -191,7 +191,8 @@ async function launch(src) {
   if (menu.classList.contains('hidden') && !sky.classList.contains('hidden')) menu.classList.remove('hidden');
   await p;
 }
-const saved = localStorage.getItem('ww-pass');
+if (OPEN) { localStorage.removeItem('ww-pass'); unlock(OPEN); }   // no passcode: straight to the loading bar
+const saved = OPEN ? null : localStorage.getItem('ww-pass');
 if (saved && saved.length === 4) { code = saved; show(); unlock(saved); }
 </script>
 </body>
