@@ -124,6 +124,9 @@
     </div>
     <button class="big hidden" id="vr">Enter VR</button>
     <button class="big alt" id="desk">Play on this screen</button>
+    <!-- (Dec 20) only in the Quest app: hands Kitten Kam clips to the app, which copies them from Downloads into the Gallery -->
+    <a class="big alt hidden" id="clips" style="text-decoration:none" href="intent://clips#Intent;scheme=kittenklash;package=com.whiskersstudio.kittenklashvr;end">Clips to Gallery</a>
+    <div class="note hidden" id="clipsNote">Press it once and say yes. After that, new Kitten Kam clips go to your Gallery by themselves.</div>
     <div class="note" id="note">Join friends or a public lobby from the computer at spawn.</div>
     <div class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit;opacity:.7">Privacy policy</a></div>
   </div>
@@ -137,6 +140,9 @@ let code = '';
 { const sky = document.getElementById('sky');
   for (let i = 0; i < 70; i++) { const s = document.createElement('div'); s.className = 'star'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 62 + '%'; s.style.animationDelay = (Math.random() * 3) + 's'; s.style.animationDuration = (2 + Math.random() * 3) + 's'; sky.appendChild(s); }
   for (let i = 0; i < 18; i++) { const p = document.createElement('div'); p.className = 'ember'; p.style.left = Math.random() * 100 + '%'; p.style.animationDuration = (8 + Math.random() * 10) + 's'; p.style.animationDelay = (-Math.random() * 18) + 's'; sky.appendChild(p); } }
+// ---- opened from the Quest app (its address ends in ?app=quest): show the Gallery button
+{ if (/[?&]app=quest\b/.test(location.search)) sessionStorage.setItem('kk-app', '1');
+  if (sessionStorage.getItem('kk-app')) { const c = document.getElementById('clips'); c.classList.remove('hidden'); document.getElementById('clipsNote').classList.remove('hidden'); c.addEventListener('click', () => localStorage.setItem('kk-gallery', '1')); } }
 // ---- the loading bar
 const LTIPS = ['Loading the world', 'Waking the monsters', 'Lighting the lanterns', 'Stocking the loot huts', 'Sharpening claws', 'Raising the moon'];
 let ltipT = null;
