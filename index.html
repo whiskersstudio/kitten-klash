@@ -80,6 +80,31 @@
   .toasts { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 600; font-size: 16px; text-shadow: none; } .toasts div { padding: 8px 16px; border-radius: 10px; color: #fff; background: rgba(18,30,52,.8); border-left: 4px solid #fff; max-width: 70vw; }
   body.intro .hud2 { visibility: hidden; }
   @media (max-width: 700px) { .hud { width: 210px; } .hud .keys { grid-template-columns: 1fr; } }
+  /* (Dec 26) one style for every in-game panel and button. Blue acts, green is on, red is danger, amber marks titles */
+  .kk-ov { position: fixed; inset: 0; align-items: center; justify-content: center; background: rgba(5,8,14,.6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); font: 15px/1.35 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); animation: kkFade .16s ease-out; }
+  @keyframes kkFade { from { opacity: 0; } }
+  .kk-box { width: min(94vw, 480px); max-height: 92vh; overflow: auto; padding: 0 22px 20px; border-radius: 16px; background: rgba(16,18,27,.97); border: 1px solid #3d5bff; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .kk-box.pop { animation: kkPop .2s cubic-bezier(.2,.9,.3,1.15); }
+  @keyframes kkPop { from { transform: scale(.94) translateY(8px); opacity: 0; } }
+  .kk-h { margin: 0 -22px 14px; padding: 13px 22px; font-size: 19px; font-weight: 700; letter-spacing: .4px; color: #fff; background: linear-gradient(180deg, #2c4cf2, #1f3ee6); border-bottom: 3px solid var(--amber); }
+  .kk-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  .kk-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d6deea; }
+  .kk-lab { margin: 16px 0 6px; font-size: 13px; font-weight: 600; color: var(--steel); }
+  .kk-in { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(143,163,184,.4); border-radius: 10px; outline: none; transition: border-color .12s, box-shadow .12s; }
+  .kk-in:focus { border-color: #6d86ff; box-shadow: 0 0 0 3px rgba(61,91,255,.3); }
+  .kk-box input[type=range] { accent-color: #3d5bff; height: 24px; }
+  .kk-b { display: inline-block; font: 600 14px/1.2 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; padding: 10px 15px; color: #fff; text-align: center; text-decoration: none; cursor: pointer; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,0) 55%, rgba(0,0,0,.14)) var(--b, #1f3ee6); box-shadow: 0 3px 0 rgba(0,0,0,.38); transition: transform .09s ease, filter .14s ease, box-shadow .09s ease; }
+  .kk-b.p { --b: #1f3ee6; } .kk-b.n { --b: #333f50; } .kk-b.on { --b: #14803c; border-color: #8ff0b0; } .kk-b.d { --b: #a8382a; } .kk-b.w { --b: #96601c; } .kk-b.disc { --b: #5865f2; }
+  .kk-b.grow { flex: 1; } .kk-b.sm { padding: 7px 10px; font-size: 13px; border-radius: 8px; } .kk-b.big2 { padding: 17px 30px; font-size: 18px; }
+  .kk-b:hover { filter: brightness(1.18); transform: translateY(-1px); box-shadow: 0 4px 0 rgba(0,0,0,.38); }
+  .kk-b:active { filter: brightness(.94); transform: translateY(3px); box-shadow: 0 0 0 rgba(0,0,0,.38); }
+  .kk-b:focus-visible, .big:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .kk-b:disabled { opacity: .42; cursor: default; filter: none; transform: none; box-shadow: none; }
+  /* the start screen's buttons and the display while you play match it */
+  .big { transition: transform .09s ease, filter .14s ease, background .14s ease; } .big:hover { transform: translateY(-1px); } .big:active { transform: translateY(2px); }
+  .hud, .hud2 span, .toasts div { background: rgba(16,20,28,.76); border: 1px solid rgba(143,163,184,.24); box-shadow: 0 8px 26px rgba(0,0,0,.28); }
+  .toasts div { border-left: 4px solid #fff; animation: kkToast .2s ease-out; } @keyframes kkToast { from { opacity: 0; } }
+  .stat i { transition: width .25s ease; } .hud .online { background: rgba(31,62,230,.45); }
 </style>
 </head>
 <body>
