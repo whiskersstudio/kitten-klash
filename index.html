@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Kitten Klash</title>
+<title>Demonology</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="robots" content="noindex, nofollow">
@@ -27,10 +27,10 @@
     border: 1px solid rgba(143,163,184,.28); border-radius: 18px; padding: 34px 36px 28px; text-align: center; width: min(92vw, 430px); color: var(--ink);
     box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: fadeUp .7s ease-out both; }
   @keyframes fadeUp { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .logo { position: relative; display: inline-block; margin: 0 0 4px; overflow: hidden; }
+  .logo { position: relative; display: inline-block; margin: 0 0 4px; }
   .logo .ears { display: none; }
   h1 { margin: 0; font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; color: #f3efe6; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
-  h1 span { display: block; margin-top: 6px; font-size: 46px; color: var(--amber); letter-spacing: 12px; }
+  h1 span { display: block; margin-top: 0; white-space: nowrap; font-size: clamp(24px, 7vw, 40px); color: var(--amber); letter-spacing: 4px; margin-right: -4px; }
   h1 span { animation: glow 4s ease-in-out infinite; }
   @keyframes glow { 0%, 100% { text-shadow: 0 0 10px rgba(232,165,75,.15); } 50% { text-shadow: 0 0 26px rgba(232,165,75,.6); } }
   p.sub { margin: 14px 0 18px; color: var(--steel); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
@@ -119,7 +119,7 @@
 </div>
 <div id="gate">
   <div class="card" id="gateCard">
-    <div class="logo"><div class="ears"><i></i><i></i></div><h1>Kitten <span>Klash</span></h1></div>
+    <div class="logo"><div class="ears"><i></i><i></i></div><h1><span>Demonology</span></h1></div>
     <div id="lock">
       <p class="sub">Enter passcode</p>
       <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
@@ -136,7 +136,7 @@
 </div>
 <div id="menu" class="hidden">
   <div class="card">
-    <div class="logo"><div class="ears"><i></i><i></i></div><h1>Kitten <span>Klash</span></h1></div>
+    <div class="logo"><div class="ears"><i></i><i></i></div><h1><span>Demonology</span></h1></div>
     <p class="sub">Survive the night</p>
     <div class="mp">
       <input id="pname" maxlength="14" placeholder="Your kitten's name" autocomplete="off">
@@ -152,7 +152,7 @@
     <!-- (Dec 20) only in the Quest app: hands Kitten Kam clips to the app, which copies them from Downloads into the Gallery -->
     <a class="big alt hidden" id="clips" style="text-decoration:none" href="intent://clips#Intent;scheme=kittenklash;package=com.whiskersstudio.kittenklashvr;end">Clips to Gallery</a>
     <div class="note hidden" id="clipsNote">Press it once and say yes. After that, new Kitten Kam clips go to your Gallery by themselves.</div>
-    <div class="note" id="note">Join friends or a public lobby from the computer at spawn.</div>
+    <div class="note" id="note">Join friends or a public lobby from the computer on the street.</div>
     <div class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit;opacity:.7">Privacy policy</a></div>
     <div class="note" style="opacity:.6;font-size:11px">Music credits: original tunes. Piano: Salamander Grand by Alexander Holm (CC BY 3.0). Strings, choir, brass and guitars: FluidR3 by Frank Wen (CC BY 3.0). Drums: Chrome web-audio-samples.</div>
   </div>
@@ -178,7 +178,7 @@ window.kkQuestHop = (() => {
   return hop;   // anywhere else on Android: only if they press Enter VR
 })();
 // ---- the loading bar
-const LTIPS = ['Loading the world', 'Waking the monsters', 'Lighting the lanterns', 'Stocking the loot huts', 'Sharpening claws', 'Raising the moon'];
+const LTIPS = ['Loading the world', 'Waking the monsters', 'Lighting the street lamps', 'Checking the locks', 'Sharpening the pencil', 'Starting the van'];
 let ltipT = null;
 function loadUI(on) {
   document.getElementById('lock').classList.toggle('hidden', on); document.getElementById('load').classList.toggle('hidden', !on);
