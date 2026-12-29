@@ -12,28 +12,18 @@
   :root { --ink: #e9e6df; --amber: #e8a54b; --amber2: #c9792a; --steel: #8fa3b8; --panel: rgba(16,20,28,.78); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif; color: var(--ink); background: #07090d; }
-  #sky { position: fixed; inset: 0; overflow: hidden; z-index: 5; pointer-events: none; background: radial-gradient(ellipse at 70% 15%, #1d2636 0%, #0d1119 45%, #05070a 100%); }
-  #sky .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #dfe6f0; animation: twinkle 4s ease-in-out infinite; }
-  #sky .ember { position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%; background: #e8a54b; box-shadow: 0 0 8px 2px rgba(232,165,75,.6); opacity: 0; animation: rise linear infinite; }
-  #sky .moon { position: absolute; right: 12%; top: 10%; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #f3f1ea, #c9ccd2 58%, #8d939c);
-    box-shadow: 0 0 80px 18px rgba(200,210,230,.18); }
-  #sky .fog { position: absolute; left: -10%; right: -10%; bottom: 18vh; height: 22vh; background: radial-gradient(ellipse at center, rgba(140,160,190,.12), transparent 70%); animation: drift 18s ease-in-out infinite alternate; }
-  #sky svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 36vh; }
-  @keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
-  @keyframes rise { 0% { transform: translate(0,0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(40px,-80vh); opacity: 0; } }
-  @keyframes drift { to { transform: translateX(6%); } }
-  #gate, #menu { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 10; }
-  .card { position: relative; background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(143,163,184,.28); border-radius: 18px; padding: 34px 36px 28px; text-align: center; width: min(92vw, 430px); color: var(--ink);
-    box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: fadeUp .7s ease-out both; }
-  @keyframes fadeUp { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .logo { position: relative; display: inline-block; margin: 0 0 4px; }
-  .logo .ears { display: none; }
-  h1 { margin: 0; font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; color: #f3efe6; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
-  h1 span { display: block; margin-top: 0; white-space: nowrap; font-size: clamp(24px, 7vw, 40px); color: var(--amber); letter-spacing: 4px; margin-right: -4px; }
-  h1 span { animation: glow 4s ease-in-out infinite; }
-  @keyframes glow { 0%, 100% { text-shadow: 0 0 10px rgba(232,165,75,.15); } 50% { text-shadow: 0 0 26px rgba(232,165,75,.6); } }
-  p.sub { margin: 14px 0 18px; color: var(--steel); font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+  /* (Dec 29) the front screen: a corridor out of the game, the name in blood over it, and nothing else */
+  #sky { position: fixed; inset: 0; overflow: hidden; z-index: 5; pointer-events: none; background: #050404; }
+  #sky .shot { position: absolute; inset: 0; background: url(load-bg.webp) center 56% / cover no-repeat; animation: creep 40s ease-in-out infinite alternate; }
+  #sky .dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,3,3,.88) 0%, rgba(4,3,3,.5) 34%, rgba(4,3,3,.12) 56%, rgba(4,3,3,.72) 80%, rgba(4,3,3,.94) 100%), radial-gradient(ellipse at 50% 58%, transparent 26%, rgba(4,3,3,.72) 92%); }
+  @keyframes creep { to { transform: scale(1.09); } }
+  @media (prefers-reduced-motion: reduce) { #sky .shot { animation: none; } }
+  #gate, #menu { position: fixed; inset: 0; z-index: 10; }
+  .card { position: absolute; inset: 0; padding: 4vh 24px 3.4vh; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--ink); overflow: auto; animation: fadeUp .9s ease-out both; }
+  @keyframes fadeUp { from { opacity: 0; } to { opacity: 1; } }
+  h1 { margin: 0; line-height: 0; flex: none; } h1 img { display: block; width: min(94vw, 960px, 112vh); height: auto; }
+  .gap { flex: 1 1 0; min-height: 10px; }
+  p.sub { margin: 0 0 18px; color: #b9b2a8; font: 400 15px Georgia, 'Times New Roman', serif; letter-spacing: 7px; margin-right: -7px; text-transform: uppercase; }
   .dots { display: flex; gap: 14px; justify-content: center; margin: 4px 0 18px; }
   .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--steel); transition: all .15s; }
   .dot.on { background: var(--amber); border-color: var(--amber); box-shadow: 0 0 10px rgba(232,165,75,.7); }
@@ -42,27 +32,26 @@
   .pad button:hover { background: rgba(60,72,92,.9); }
   .pad button:active, .big:active { transform: translateY(2px); }
   .pad .ok { background: var(--amber2); border-color: var(--amber); color: #fff; }
-  .big { display: block; width: 100%; margin-top: 12px; font-size: 18px; letter-spacing: 3px; text-transform: uppercase; padding: 16px 0; background: linear-gradient(180deg, var(--amber), var(--amber2)); border-color: #f0b96a; color: #1a1206; font-weight: 800; box-shadow: 0 8px 30px rgba(232,165,75,.25); }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: min(92vw, 660px); }
+  .big { display: block; flex: 1 1 250px; margin: 0; font-size: 16px; letter-spacing: 4px; text-transform: uppercase; padding: 18px 10px; border-radius: 3px; background: linear-gradient(180deg, #7d1512, #530a09); border-color: #a83028; color: #f6ebe6; font-weight: 600; box-shadow: 0 10px 34px rgba(0,0,0,.55); }
   .big:hover { filter: brightness(1.08); }
-  .big.alt { background: transparent; color: var(--ink); border-color: rgba(143,163,184,.5); box-shadow: none; font-weight: 600; }
-  .big.alt:hover { background: rgba(143,163,184,.12); }
+  .big.alt { background: rgba(10,8,8,.66); color: var(--ink); border-color: rgba(200,190,180,.36); box-shadow: none; font-weight: 600; }
+  .big.alt:hover { background: rgba(60,48,44,.6); }
   .msg { min-height: 22px; margin-top: 14px; font-size: 14px; color: #f0b96a; }
   .shake { animation: shake .4s; }
   @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
   label.rem { display: block; margin-top: 14px; font-size: 13px; color: var(--steel); }
-  #load { margin-top: 10px; }
-  #load .bar { position: relative; height: 4px; border-radius: 2px; background: rgba(143,163,184,.2); overflow: hidden; margin: 28px 6px 14px; }
-  #load .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width .3s; background: linear-gradient(90deg, var(--amber2), var(--amber)); box-shadow: 0 0 12px rgba(232,165,75,.8); }
-  #load .runner { display: none; }
-  #load .pct { font-size: 15px; font-weight: 600; letter-spacing: 3px; color: var(--ink); }
-  #load .tip { min-height: 20px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--steel); margin-top: 6px; }
+  #load { width: min(80vw, 520px); }
+  #load .bar { position: relative; height: 2px; background: rgba(220,210,200,.16); margin: 0 0 14px; }
+  #load .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width .3s; background: #a81812; }
+  #load .row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #a9a29a; } #load .pct { color: var(--ink); font-variant-numeric: tabular-nums; }
   .hud { position: fixed; left: 14px; top: 14px; background: rgba(16,20,28,.72); color: #fff; padding: 10px 14px; border-radius: 12px; font-size: 15px; line-height: 1.45; pointer-events: none; max-width: 520px; }
   .hud .keys { margin-top: 6px; font-size: 12.5px; opacity: .8; }
   .hud .mission { margin-top: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(120,80,10,.55); color: #ffe9a8; font-size: 13.5px; }
   .toasts { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); text-align: center; font-weight: bold; font-size: 18px; text-shadow: 0 2px 4px rgba(0,0,0,.6); pointer-events: none; }
   .hidden { display: none !important; }
   body.intro .hud, body.intro .toasts { visibility: hidden; }
-  .note { font-size: 12px; color: var(--steel); margin-top: 16px; line-height: 1.5; }
+  .note { font-size: 12px; color: #aaa39a; margin-top: 12px; line-height: 1.5; max-width: 720px; }
   .mp { display: none; }
   .mp input { font: inherit; }
   .small { font: inherit; }
@@ -108,18 +97,11 @@
 </style>
 </head>
 <body>
-<div id="sky">
-  <div class="moon"></div><div class="fog"></div>
-  <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
-    <path d="M0 170 Q150 90 300 150 T600 130 T900 150 T1200 110 V300 H0Z" fill="#141a24" opacity=".9"/>
-    <path d="M0 220 Q200 150 400 205 T800 190 T1200 200 V300 H0Z" fill="#0b0f16"/>
-    <g fill="#06080c"><path d="M140 205 l28 -70 l28 70z"/><path d="M180 210 l22 -55 l22 55z"/><path d="M960 200 l30 -80 l30 80z"/><path d="M1010 205 l22 -55 l22 55z"/>
-      <path d="M560 196 h40 v-60 h-8 v-14 h8 v-10 h-14 l21 -24 l21 24 h-14 v10 h8 v14 h-8 v60 h40 v8 h-94z"/></g>
-  </svg>
-</div>
+<div id="sky"><div class="shot"></div><div class="dim"></div></div>
 <div id="gate">
   <div class="card" id="gateCard">
-    <div class="logo"><div class="ears"><i></i><i></i></div><h1><span>Demonology</span></h1></div>
+    <h1><img src="blood-title.webp" alt="Demonology" width="2048" height="760"></h1>
+    <div class="gap"></div>
     <div id="lock">
       <p class="sub">Enter passcode</p>
       <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
@@ -127,34 +109,35 @@
       <label class="rem"><input type="checkbox" id="remember" checked> Remember on this device</label>
     </div>
     <div id="load" class="hidden">
-      <div class="bar"><div class="fill" id="lfill"></div><div class="runner" id="lrun">🐈</div></div>
-      <div class="pct" id="lpct">0%</div>
-      <div class="tip" id="ltip"></div>
+      <div class="bar"><div class="fill" id="lfill"></div></div>
+      <div class="row"><span id="ltip"></span><span class="pct" id="lpct">0%</span></div>
     </div>
     <div class="msg" id="msg"></div>
   </div>
 </div>
 <div id="menu" class="hidden">
   <div class="card">
-    <div class="logo"><div class="ears"><i></i><i></i></div><h1><span>Demonology</span></h1></div>
+    <h1><img src="blood-title.webp" alt="Demonology" width="2048" height="760"></h1>
+    <div class="gap"></div>
     <p class="sub">Survive the night</p>
     <div class="mp">
-      <input id="pname" maxlength="14" placeholder="Your kitten's name" autocomplete="off">
+      <input id="pname" maxlength="14" placeholder="Your name" autocomplete="off">
       <div class="mprow">
         <button class="small host" id="hostBtn">Host a game</button>
         <input id="roomIn" maxlength="4" placeholder="CODE" autocomplete="off">
         <button class="small" id="joinBtn">Join</button>
       </div>
-      <div class="mpmsg" id="roomMsg">Playing solo. Host a game to get a code your friends can join (up to 7 kittens).</div>
+      <div class="mpmsg" id="roomMsg">Playing solo. Host a game to get a code your friends can join (up to 7 players).</div>
     </div>
+    <div class="acts">
     <button class="big hidden" id="vr">Enter VR</button>
     <button class="big alt" id="desk">Play on this screen</button>
     <!-- (Dec 20) only in the Quest app: hands Kitten Kam clips to the app, which copies them from Downloads into the Gallery -->
     <a class="big alt hidden" id="clips" style="text-decoration:none" href="intent://clips#Intent;scheme=kittenklash;package=com.whiskersstudio.kittenklashvr;end">Clips to Gallery</a>
+    </div>
     <div class="note hidden" id="clipsNote">Press it once and say yes. After that, new Kitten Kam clips go to your Gallery by themselves.</div>
     <div class="note" id="note">Join friends or a public lobby from the computer on the street.</div>
-    <div class="note"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit;opacity:.7">Privacy policy</a></div>
-    <div class="note" style="opacity:.6;font-size:11px">Music credits: original tunes. Piano: Salamander Grand by Alexander Holm (CC BY 3.0). Strings, choir, brass and guitars: FluidR3 by Frank Wen (CC BY 3.0). Drums: Chrome web-audio-samples.</div>
+    <div class="note" style="opacity:.75;font-size:11px"><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy policy</a> &nbsp;·&nbsp; Music credits: original tunes, and In the Hall of the Mountain King by Grieg, played by the Musopen Symphony Orchestra (public domain). Piano: Salamander Grand by Alexander Holm (CC BY 3.0). Strings, choir, brass and guitars: FluidR3 by Frank Wen (CC BY 3.0). Drums: Chrome web-audio-samples.</div>
   </div>
 </div>
 <div id="game"></div>
@@ -162,10 +145,6 @@
 const ITER = 600000, OPEN = "open";
 const pad = document.getElementById('pad'), dots = [...document.querySelectorAll('.dot')], msg = document.getElementById('msg');
 let code = '';
-// ---- the animated sky: twinkling stars and paw prints drifting up
-{ const sky = document.getElementById('sky');
-  for (let i = 0; i < 70; i++) { const s = document.createElement('div'); s.className = 'star'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 62 + '%'; s.style.animationDelay = (Math.random() * 3) + 's'; s.style.animationDuration = (2 + Math.random() * 3) + 's'; sky.appendChild(s); }
-  for (let i = 0; i < 18; i++) { const p = document.createElement('div'); p.className = 'ember'; p.style.left = Math.random() * 100 + '%'; p.style.animationDuration = (8 + Math.random() * 10) + 's'; p.style.animationDelay = (-Math.random() * 18) + 's'; sky.appendChild(p); } }
 // ---- opened from the Quest app (its address ends in ?app=quest): show the Gallery button
 { if (/[?&]app=quest\b/.test(location.search)) sessionStorage.setItem('kk-app', '1');
   if (sessionStorage.getItem('kk-app')) { const c = document.getElementById('clips'); c.classList.remove('hidden'); document.getElementById('clipsNote').classList.remove('hidden'); c.addEventListener('click', () => localStorage.setItem('kk-gallery', '1')); } }
@@ -178,13 +157,13 @@ window.kkQuestHop = (() => {
   return hop;   // anywhere else on Android: only if they press Enter VR
 })();
 // ---- the loading bar
-const LTIPS = ['Loading the world', 'Waking the monsters', 'Lighting the street lamps', 'Checking the locks', 'Sharpening the pencil', 'Starting the van'];
+const LTIPS = ['Loading', 'Building the hotel', 'Building the hospital', 'Building the station', 'Checking the locks'];
 let ltipT = null;
 function loadUI(on) {
   document.getElementById('lock').classList.toggle('hidden', on); document.getElementById('load').classList.toggle('hidden', !on);
   clearInterval(ltipT); if (on) { let i = Math.floor(Math.random() * LTIPS.length); const t = () => { document.getElementById('ltip').textContent = LTIPS[i++ % LTIPS.length]; }; t(); ltipT = setInterval(t, 1400); }
 }
-function setLoad(p) { p = Math.max(0, Math.min(100, p)); document.getElementById('lfill').style.width = p + '%'; document.getElementById('lrun').style.left = p + '%'; document.getElementById('lpct').textContent = Math.round(p) + '%'; }
+function setLoad(p) { p = Math.max(0, Math.min(100, p)); document.getElementById('lfill').style.width = p + '%'; document.getElementById('lpct').textContent = Math.round(p) + '%'; }
 const keys = ['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
 for (const k of keys) {
   const b = document.createElement('button'); b.textContent = k; if (k === 'OK') b.className = 'ok';
